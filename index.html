@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Remember AI - Cloud Sync</title>
+  
+  <link rel="stylesheet" href="style.css->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.jsscript src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+</head>
+
+<body>
+
+  <!-- LOGIN SCREEN -->
+  <div id="loginSection" class="login-screen">
+    <div class="login-box">
+      <h1>Remember AI For Me</h1>
+      <p>Your Personal Cloud Memory Assistant</p>
+      <button onclick="loginWithGoogle()" class="btn-google">
+        Sign in with Google
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN APP SCREEN -->
+  <div id="appSection" class="app-container" style="display: none;">
+    
+    <header class="header">
+      <div class="logo">
+        Remember AI For Me
+        <button onclick="logout()" class="btn-logout">Logout</button>
+      </div>
+
+      <nav class="tabs">
+        <button class="tab-btn active" onclick="switchTab('reminders')">Reminders</button>
+        <button class="tab-btn" onclick="switchTab('characters')">Characters</button>
+        <button class="tab-btn" onclick="switchTab('calendar')">Calendar</button>
+      </nav>
+    </header>
+
+    <!-- REMINDERS TAB -->
+    <main class="tab-content active" id="reminders-tab">
+      <div class="timeline-container" id="timelineContainer"></div>
+
+      <div class="input-area">
+        <div class="input-box">
+          <textarea id="smartInput" placeholder="Type reminder (e.g. 'Meeting with manager June 4th') or ask ('What are my tasks for June 4th?')"></textarea>
+          <button id="sendBtn" class="btn-primary">Send</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- CHARACTERS TAB -->
+    <main class="tab-content" id="characters-tab">
+      <div class="character-header">
+        <h3>Define Your Team & People</h3>
+
+        <div class="input-box">
+          <input type="text" id="charRole" placeholder="Role (e.g., Manager)">
+          <input type="text" id="charName" placeholder="Name (e.g., Suresh)">
+          <button onclick="addCharacter()" class="btn-primary">Add</button>
+        </div>
+      </div>
+
+      <div id="characterList" class="character-list"></div>
+    </main>
+
+    <!-- CALENDAR TAB -->
+    <main class="tab-content" id="calendar-tab">
+      <div class="calendar-layout">
+
+        <div class="calendar-left">
+          <div class="calendar-header">
+            <button onclick="changeMonth(-1)">&#8592; Prev</button>
+            <h3 id="calendarMonthYear"></h3>
+            <button onclick="changeMonth(1)">Next &#8594;</button>
+          </div>
+
+          <div class="calendar-grid" id="calendarGrid"></div>
+        </div>
+
+        <div class="calendar-right">
+          <h3 id="selectedDateTitle">Select a date</h3>
+          <div id="dateTasksList"></div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,286 @@
+:root {
+  --bg: #f0f2f5;
+  --surface: #fff;
+  --primary: #2eaadc;
+  --border: #ced0d4;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif; /* FIXED */
+}
+
+body {
+  background: var(--bg);
+  display: flex;
+  justify-content: center;
+  height: 100vh;
+}
+
+/* Login */
+.login-screen {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+}
+
+.login-box {
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.login-box h1 {
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+/* Buttons */
+.btn-google {
+  background: #4285F4;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  margin-top: 20px;
+  width: 100%;
+  font-weight: bold;
+}
+
+.btn-google:hover {
+  background: #3367d6;
+}
+
+.btn-logout {
+  background: #ff4d4d;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  float: right;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* App */
+.app-container {
+  width: 100%;
+  max-width: 900px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.header {
+  padding: 15px;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--primary);
+  text-align: left;
+  margin-bottom: 15px;
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.tab-btn {
+  padding: 8px 16px;
+  border: none;
+  background: #e4e6eb;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.tab-btn.active {
+  background: var(--primary);
+  color: white;
+}
+
+.tab-content {
+  display: none;
+  flex: 1;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.tab-content.active {
+  display: flex;
+}
+
+/* Timeline */
+.timeline-container {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  background: #fafafa;
+}
+
+.timeline-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--primary);
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05); /* FIXED */
+}
+
+.bot-response {
+  background: #e4e6eb;
+  padding: 12px;
+  border-radius: 12px;
+  max-width: 80%;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+/* Input */
+.input-area {
+  padding: 20px;
+  border-top: 1px solid var(--border);
+  background: white;
+}
+
+.input-box {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.input-box input,
+.input-box textarea {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  min-width: 150px;
+  outline: none;
+  font-size: 1rem;
+}
+
+.input-box textarea {
+  resize: none;
+  height: 50px;
+}
+
+.input-box input:focus,
+.input-box textarea:focus {
+  border-color: var(--primary);
+}
+
+/* Characters */
+.character-header {
+  padding: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.character-list {
+  padding: 20px;
+  overflow-y: auto;
+  display: grid;
+  gap: 10px;
+}
+
+.char-card {
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fafafa;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Calendar */
+.calendar-layout {
+  display: flex;
+  height: 100%;
+  flex-wrap: wrap;
+}
+
+.calendar-left {
+  flex: 2;
+  padding: 20px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  min-width: 300px;
+}
+
+.calendar-right {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  background: #fafafa;
+  min-width: 250px; /* FIXED */
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.calendar-header button {
+  background: #e4e6eb;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  flex: 1;
+}
+
+.cal-day {
+  border: 1px solid var(--border);
+  padding: 5px;
+  border-radius: 4px;
+  cursor: pointer;
+  min-height: 60px;
+  font-weight: bold;
+  background: white;
+}
+
+.cal-day:hover {
+  background: #e7f3ff;
+}
+
+.cal-day.has-task {
+  border-bottom: 4px solid var(--primary);
+  background: #f0f8ff;
+}
